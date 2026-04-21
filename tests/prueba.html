@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progreso de Ejecución de Casos</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background-color: #f4f4f4;
+    }
+    canvas {
+      max-width: 400px;
+      margin: auto;
+    }
+  </style>
+</head>
+<body>
+  <h2>Progreso de ejecución de casos (51 de 69)</h2>
+  <canvas id="graficoCasos"></canvas>
+
+  <script>
+    const ctx = document.getElementById('graficoCasos').getContext('2d');
+    const ejecutados = 51;
+    const pendientes = 69 - ejecutados;
+
+    new Chart(ctx, {
+      type: 'pie',
+      data: {
+        labels: ['Ejecutados', 'Pendientes'],
+        datasets: [{
+          data: [ejecutados, pendientes],
+          backgroundColor: ['#4CAF50', '#FFC107'],
+          borderColor: '#fff',
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'bottom'
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                const total = ejecutados + pendientes;
+                const value = context.parsed;
+                const percentage = ((value / total) * 100).toFixed(1);
+                return `${context.label}: ${value} (${percentage}%)`;
+              }
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
